@@ -1,0 +1,59 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+|                                                                             |
+|    HiSA: High Speed Aerodynamic solver                                      |
+|    Copyright (C) 2014-2017 Johan Heyns - CSIR, South Africa                 |
+|    Copyright (C) 2014-2017 Oliver Oxtoby - CSIR, South Africa               |
+|                                                                             |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nuTilda;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 4.15e-05;
+    }
+
+    lowerwall
+    {
+        type            symmetry;
+        value           uniform 0;
+    }
+
+    Twall
+    {
+        type            boundaryCorrectedFixedValue;
+        value           uniform 0;
+    }
+    upperwall
+    {
+       type            boundaryCorrectedFixedValue;
+        value           uniform 0;
+          
+    }
+    outlet
+    {
+      type            zeroGradient;
+    }
+    frontAndBack
+    { 
+     type     empty;
+    
+    }
+}
+
+
+// ************************************************************************* //

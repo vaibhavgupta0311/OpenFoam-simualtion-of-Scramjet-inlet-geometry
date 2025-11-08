@@ -1,0 +1,54 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0.0022";
+    object      pseudoCoField;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [];
+
+internalField   uniform 20;
+
+boundaryField
+{
+    inlet
+    {
+        type            calculated;
+        value           uniform 20;
+    }
+    outlet
+    {
+        type            calculated;
+        value           uniform 20;
+    }
+    upperwall
+    {
+        type            calculated;
+        value           uniform 20;
+    }
+    Twall
+    {
+        type            calculated;
+        value           uniform 20;
+    }
+    lowerwall
+    {
+        type            symmetry;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //
